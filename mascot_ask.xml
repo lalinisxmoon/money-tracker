@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="120dp" android:height="120dp" android:viewportWidth="120" android:viewportHeight="120">
+    <path android:pathData="M34,40 L30,14 L52,28 Z" android:fillColor="#F7C9D2"/>
+    <path android:pathData="M86,40 L90,14 L68,28 Z" android:fillColor="#F7C9D2"/>
+    <path android:pathData="M37,34 L35,21 L46,29 Z" android:fillColor="#E89AAB"/>
+    <path android:pathData="M83,34 L85,21 L74,29 Z" android:fillColor="#E89AAB"/>
+    <path android:pathData="M26,62a34,34 0 1,0 68,0a34,34 0 1,0 -68,0z" android:fillColor="#FFF0F2"/>
+    <path android:pathData="M33,30a27,6 0 1,0 54,0a27,6 0 1,0 -54,0z" android:fillColor="#F5C451"/>
+    <path android:pathData="M42,30c2,-16 34,-16 36,0z" android:fillColor="#E7B23B"/>
+    <path android:pathData="M44,26h32" android:fillColor="#00000000" android:strokeColor="#7C3247" android:strokeWidth="4" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M44,60a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z" android:fillColor="#3D2329"/>
+    <path android:pathData="M66,60a5,5 0 1,0 10,0a5,5 0 1,0 -10,0z" android:fillColor="#3D2329"/>
+    <path android:pathData="M49.2,58a1.8,1.8 0 1,0 3.6,0a1.8,1.8 0 1,0 -3.6,0z" android:fillColor="#FFFFFF"/>
+    <path android:pathData="M71.2,58a1.8,1.8 0 1,0 3.6,0a1.8,1.8 0 1,0 -3.6,0z" android:fillColor="#FFFFFF"/>
+    <path android:pathData="M35,71a6,3.6 0 1,0 12,0a6,3.6 0 1,0 -12,0z" android:fillColor="#F29BB0"/>
+    <path android:pathData="M73,71a6,3.6 0 1,0 12,0a6,3.6 0 1,0 -12,0z" android:fillColor="#F29BB0"/>
+    <path android:pathData="M56,73q4,-3 8,0" android:fillColor="#00000000" android:strokeColor="#3D2329" android:strokeWidth="2.6" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M100,18c0,-6 9,-6 9,0c0,4 -5,4 -5,8M104,32v0.5" android:fillColor="#00000000" android:strokeColor="#FFF1C9" android:strokeWidth="3.4" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+</vector>

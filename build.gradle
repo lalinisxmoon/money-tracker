@@ -1,3 +1,41 @@
 plugins {
-    id 'com.android.application' version '8.5.2' apply false
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.catatuang.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.catatuang.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 2
+        versionName '1.1'
+    }
+
+    signingConfigs {
+        // Kunci tetap supaya versi baru bisa dipasang menimpa versi lama tanpa hapus data
+        fixed {
+            storeFile file('catatuang.keystore')
+            storePassword 'catatuang'
+            keyAlias 'catatuang'
+            keyPassword 'catatuang'
+        }
+    }
+
+    buildTypes {
+        debug { signingConfig signingConfigs.fixed }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.fixed
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint { abortOnError false }
 }
