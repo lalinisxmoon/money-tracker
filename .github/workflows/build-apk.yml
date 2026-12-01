@@ -1,0 +1,42 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Susun ulang folder proyek
+        run: |
+          if [ ! -d app/src/main ]; then
+            J=app/src/main/java/com/catatuang/app; R=app/src/main/res
+            mkdir -p $J $R/drawable $R/values $R/mipmap $R/mipmap-anydpi-v26 app/src/main/assets/fonts
+            mv *.java $J/
+            mv AndroidManifest.xml app/src/main/
+            mv styles.xml $R/values/
+            mv ic_launcher.xml $R/mipmap-anydpi-v26/
+            cp ic_launcher_legacy.xml $R/mipmap/ic_launcher.xml
+            for f in *.xml; do mv "$f" $R/drawable/; done
+            mv *.ttf LICENSE-*-OFL.txt app/src/main/assets/fonts/
+            mv build.gradle catatuang.keystore app/
+            printf "plugins {\n    id 'com.android.application' version '8.5.2' apply false\n}\n" > build.gradle
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Build APK
+        run: gradle :app:assembleRelease --no-daemon
+      - name: Terbitkan di Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk CatatUang.apk
+          gh release delete terbaru -y --cleanup-tag || true
+          gh release create terbaru CatatUang.apk --title "CatatUang (build ${{ github.run_number }})" --notes "Unduh CatatUang.apk lalu pasang."
